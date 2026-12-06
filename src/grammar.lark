@@ -1,0 +1,15 @@
+start: dictionary
+
+dictionary: "@{" pair* "}"
+pair: NAME "=" value ";"
+
+?value: OCTAL_NUMBER    -> octal_number
+      | ESCAPED_STRING -> string
+      | dictionary
+
+OCTAL_NUMBER: /0[oO][0-7]+/
+NAME: /[_a-zA-Z]+/
+
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
