@@ -1,13 +1,41 @@
-start: dictionary
+start: definition* dictionary
 
-dictionary: "@{" pair* "}"
+definition: NAME ":" value ";"
+dictionary: "@{" statement* "}"
+?statement: definition | pair
 pair: NAME "=" value ";"
 
 ?value: OCTAL_NUMBER    -> octal_number
       | ESCAPED_STRING -> string
       | dictionary
+      | constant_expression
 
-OCTAL_NUMBER: /0[oO][0-7]+/
+constant_expression: "!(" expression ")"
+
+?expression: expression "+" term -> add
+           | expression "-" term -> subtract
+           | term
+
+?term: term "*" unary -> multiply
+     | term "/" unary -> divide
+     | unary
+
+?unary: "-" unary -> negate
+      | "+" unary -> positive
+      | atom
+
+?atom: OCTAL_NUMBER    -> octal_number
+     | DECIMAL_NUMBER  -> decimal_number
+     | NAME            -> constant_value
+     | function_call
+     | "(" expression ")"
+     | constant_expression
+
+function_call: NAME "(" arguments ")"
+arguments: [expression ("," expression)*]
+
+OCTAL_NUMBER.2: /0[oO][0-7]+/
+DECIMAL_NUMBER: /[0-9]+/
 NAME: /[_a-zA-Z]+/
 
 %import common.ESCAPED_STRING
