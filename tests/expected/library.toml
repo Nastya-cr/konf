@@ -1,0 +1,13 @@
+title = "Городская библиотека"
+address = "Улица Мира, дом 7"
+
+[limits]
+books = 5
+days = 21
+minimum_days = 14
+
+[readers]
+total = 24
+average = 8.0
+
+[contacts]

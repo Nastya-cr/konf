@@ -1,0 +1,13 @@
+name = "Учебный сервер"
+port = 8000
+total_connections = 32
+timeout = 10
+
+[database]
+host = "localhost"
+connections = 30
+per_worker_limit = 8.0
+
+[logging]
+level = "info"
+path = "logs/server.log"
